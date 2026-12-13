@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23501" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="TAB-ROOT">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23501"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="scene-tab">
+            <objects>
+                <tabBarController id="TAB-ROOT" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" id="TAB-BAR"/>
+                    <connections>
+                        <segue destination="NAV-HOME" kind="relationship" relationship="viewControllers" id="tab-segue-0"/>
+                        <segue destination="NAV-FAV" kind="relationship" relationship="viewControllers" id="tab-segue-1"/>
+                        <segue destination="NAV-COMP" kind="relationship" relationship="viewControllers" id="tab-segue-2"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-tab" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-NAV-HOME">
+            <objects>
+                <navigationController id="NAV-HOME" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="square.grid.2x2.fill" catalog="system" id="item0"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar0"/>
+                    <connections>
+                        <segue destination="VC-HOME" kind="relationship" relationship="rootViewController" id="root0"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-NAV-HOME" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-NAV-FAV">
+            <objects>
+                <navigationController id="NAV-FAV" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Favorites" image="heart.fill" catalog="system" id="item1"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar1"/>
+                    <connections>
+                        <segue destination="VC-FAV" kind="relationship" relationship="rootViewController" id="root1"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-NAV-FAV" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-NAV-COMP">
+            <objects>
+                <navigationController id="NAV-COMP" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Compare" image="chart.bar.xaxis" catalog="system" id="item2"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="bar2"/>
+                    <connections>
+                        <segue destination="VC-COMP" kind="relationship" relationship="rootViewController" id="root2"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-NAV-COMP" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-HOME">
+            <objects>
+                <viewController id="VC-HOME" customClass="HomeViewController" customModule="PokeDex" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="home-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <viewLayoutGuide key="safeArea" id="SAFE-HOME"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="STACK-HOME">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                    <searchBar contentMode="redraw" placeholder="Search name or #" translatesAutoresizingMaskIntoConstraints="NO" id="home-search"><rect key="frame" x="0.0" y="0.0" width="320" height="44"/></searchBar>
+                                    <button opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="home-filter">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><state key="normal" title="☷  Filter &amp; Sort"/>
+                                        <constraints>
+                                            <constraint firstItem="home-filter" firstAttribute="height" constant="48" id="dim-home-filter-height"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="filterTapped:" destination="VC-HOME" eventType="touchUpInside" id="act-home-filter"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading Pokémon..." textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="home-status">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="13"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    </label>
+                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" style="medium" hidesWhenStopped="YES" translatesAutoresizingMaskIntoConstraints="NO" id="home-spin" hidden="YES"><rect key="frame" x="0.0" y="0.0" width="320" height="44"/></activityIndicatorView>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="singleLine" translatesAutoresizingMaskIntoConstraints="NO" id="home-table" dataMode="prototypes">
+                                        <rect key="frame" x="0.0" y="0.0" width="350" height="400"/><color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <prototypes>
+                                            <tableViewCell contentMode="scaleToFill" selectionStyle="default" reuseIdentifier="PokemonCell" rowHeight="86" id="CELL-home-table" customClass="PokemonCell" customModule="PokeDex" customModuleProvider="target">
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="CV-home-table">
+                                                    <rect key="frame" x="0.0" y="0.0" width="393" height="86"/>
+                                                    <subviews>
+                                                        <imageView opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="IMG-home-table"><rect key="frame" x="0.0" y="0.0" width="62" height="62"/></imageView>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="LS-home-table">
+                                                            <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Pikachu" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="NAME-home-table">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="17"/>
+                                                                    <color key="textColor" systemColor="labelColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="#0025" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="NUM-home-table">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="12"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="♡" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="HEART-home-table">
+                                                            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="26"/>
+                                                            <color key="textColor" systemColor="labelColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="IMG-home-table" firstAttribute="leading" secondItem="CV-home-table" secondAttribute="leading" id="const-0-IMG-home-table-leading" constant="12"/>
+                                                        <constraint firstItem="IMG-home-table" firstAttribute="centerY" secondItem="CV-home-table" secondAttribute="centerY" id="const-1-IMG-home-table-centerY"/>
+                                                        <constraint firstItem="IMG-home-table" firstAttribute="width" constant="62" id="dim-IMG-home-table-width"/>
+                                                        <constraint firstItem="IMG-home-table" firstAttribute="height" constant="62" id="dim-IMG-home-table-height"/>
+                                                        <constraint firstItem="LS-home-table" firstAttribute="leading" secondItem="IMG-home-table" secondAttribute="trailing" id="const-4-LS-home-table-leading" constant="12"/>
+                                                        <constraint firstItem="LS-home-table" firstAttribute="centerY" secondItem="CV-home-table" secondAttribute="centerY" id="const-5-LS-home-table-centerY"/>
+                                                        <constraint firstItem="HEART-home-table" firstAttribute="trailing" secondItem="CV-home-table" secondAttribute="trailing" id="const-6-HEART-home-table-trailing" constant="-16"/>
+                                                        <constraint firstItem="HEART-home-table" firstAttribute="centerY" secondItem="CV-home-table" secondAttribute="centerY" id="const-7-HEART-home-table-centerY"/>
+                                                        <constraint firstItem="LS-home-table" firstAttribute="trailing" secondItem="HEART-home-table" secondAttribute="leading" id="const-8-LS-home-table-trailing" constant="-10"/>
+                                                    </constraints>
+                                                </tableViewCellContentView>
+                                                <connections>
+                                                    <outlet property="artworkView" destination="IMG-home-table" id="conn-IMG-home-table-artworkView"/>
+                                                    <outlet property="nameLabel" destination="NAME-home-table" id="conn-NAME-home-table-nameLabel"/>
+                                                    <outlet property="numberLabel" destination="NUM-home-table" id="conn-NUM-home-table-numberLabel"/>
+                                                    <outlet property="favoriteLabel" destination="HEART-home-table" id="conn-HEART-home-table-favoriteLabel"/>
+                                                </connections>
+                                            </tableViewCell>
+                                        </prototypes>
+                                    </tableView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="STACK-HOME" firstAttribute="top" secondItem="SAFE-HOME" secondAttribute="top" id="const-0-STACK-HOME-top" constant="14"/>
+                            <constraint firstItem="STACK-HOME" firstAttribute="bottom" secondItem="SAFE-HOME" secondAttribute="bottom" id="const-1-STACK-HOME-bottom" constant="-8"/>
+                            <constraint firstItem="STACK-HOME" firstAttribute="leading" secondItem="SAFE-HOME" secondAttribute="leading" id="const-2-STACK-HOME-leading" constant="16"/>
+                            <constraint firstItem="STACK-HOME" firstAttribute="trailing" secondItem="SAFE-HOME" secondAttribute="trailing" id="const-3-STACK-HOME-trailing" constant="-16"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Pokédex" id="nav-HOME"/>
+                    <connections>
+                        <outlet property="searchBar" destination="home-search" id="conn-home-search-searchBar"/>
+                        <outlet property="filterButton" destination="home-filter" id="conn-home-filter-filterButton"/>
+                        <outlet property="statusLabel" destination="home-status" id="conn-home-status-statusLabel"/>
+                        <outlet property="loadingIndicator" destination="home-spin" id="conn-home-spin-loadingIndicator"/>
+                        <outlet property="tableView" destination="home-table" id="conn-home-table-tableView"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-HOME" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-FAV">
+            <objects>
+                <viewController id="VC-FAV" customClass="FavoritesViewController" customModule="PokeDex" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="fav-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <viewLayoutGuide key="safeArea" id="SAFE-FAV"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="STACK-FAV">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tap ♡ on a Pokémon to save it here." textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="fav-empty">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                    </label>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="singleLine" translatesAutoresizingMaskIntoConstraints="NO" id="fav-table" dataMode="prototypes">
+                                        <rect key="frame" x="0.0" y="0.0" width="350" height="400"/><color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <prototypes>
+                                            <tableViewCell contentMode="scaleToFill" selectionStyle="default" reuseIdentifier="PokemonCell" rowHeight="86" id="CELL-fav-table" customClass="PokemonCell" customModule="PokeDex" customModuleProvider="target">
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="CV-fav-table">
+                                                    <rect key="frame" x="0.0" y="0.0" width="393" height="86"/>
+                                                    <subviews>
+                                                        <imageView opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="IMG-fav-table"><rect key="frame" x="0.0" y="0.0" width="62" height="62"/></imageView>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="LS-fav-table">
+                                                            <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Pikachu" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="NAME-fav-table">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="17"/>
+                                                                    <color key="textColor" systemColor="labelColor"/>
+                                                                </label>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="#0025" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="NUM-fav-table">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="12"/>
+                                                                    <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="♡" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="HEART-fav-table">
+                                                            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="26"/>
+                                                            <color key="textColor" systemColor="labelColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="IMG-fav-table" firstAttribute="leading" secondItem="CV-fav-table" secondAttribute="leading" id="const-0-IMG-fav-table-leading" constant="12"/>
+                                                        <constraint firstItem="IMG-fav-table" firstAttribute="centerY" secondItem="CV-fav-table" secondAttribute="centerY" id="const-1-IMG-fav-table-centerY"/>
+                                                        <constraint firstItem="IMG-fav-table" firstAttribute="width" constant="62" id="dim-IMG-fav-table-width"/>
+                                                        <constraint firstItem="IMG-fav-table" firstAttribute="height" constant="62" id="dim-IMG-fav-table-height"/>
+                                                        <constraint firstItem="LS-fav-table" firstAttribute="leading" secondItem="IMG-fav-table" secondAttribute="trailing" id="const-4-LS-fav-table-leading" constant="12"/>
+                                                        <constraint firstItem="LS-fav-table" firstAttribute="centerY" secondItem="CV-fav-table" secondAttribute="centerY" id="const-5-LS-fav-table-centerY"/>
+                                                        <constraint firstItem="HEART-fav-table" firstAttribute="trailing" secondItem="CV-fav-table" secondAttribute="trailing" id="const-6-HEART-fav-table-trailing" constant="-16"/>
+                                                        <constraint firstItem="HEART-fav-table" firstAttribute="centerY" secondItem="CV-fav-table" secondAttribute="centerY" id="const-7-HEART-fav-table-centerY"/>
+                                                        <constraint firstItem="LS-fav-table" firstAttribute="trailing" secondItem="HEART-fav-table" secondAttribute="leading" id="const-8-LS-fav-table-trailing" constant="-10"/>
+                                                    </constraints>
+                                                </tableViewCellContentView>
+                                                <connections>
+                                                    <outlet property="artworkView" destination="IMG-fav-table" id="conn-IMG-fav-table-artworkView"/>
+                                                    <outlet property="nameLabel" destination="NAME-fav-table" id="conn-NAME-fav-table-nameLabel"/>
+                                                    <outlet property="numberLabel" destination="NUM-fav-table" id="conn-NUM-fav-table-numberLabel"/>
+                                                    <outlet property="favoriteLabel" destination="HEART-fav-table" id="conn-HEART-fav-table-favoriteLabel"/>
+                                                </connections>
+                                            </tableViewCell>
+                                        </prototypes>
+                                    </tableView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="STACK-FAV" firstAttribute="top" secondItem="SAFE-FAV" secondAttribute="top" id="const-0-STACK-FAV-top" constant="14"/>
+                            <constraint firstItem="STACK-FAV" firstAttribute="bottom" secondItem="SAFE-FAV" secondAttribute="bottom" id="const-1-STACK-FAV-bottom" constant="-8"/>
+                            <constraint firstItem="STACK-FAV" firstAttribute="leading" secondItem="SAFE-FAV" secondAttribute="leading" id="const-2-STACK-FAV-leading" constant="16"/>
+                            <constraint firstItem="STACK-FAV" firstAttribute="trailing" secondItem="SAFE-FAV" secondAttribute="trailing" id="const-3-STACK-FAV-trailing" constant="-16"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Favorites" id="nav-FAV"/>
+                    <connections>
+                        <outlet property="emptyLabel" destination="fav-empty" id="conn-fav-empty-emptyLabel"/>
+                        <outlet property="tableView" destination="fav-table" id="conn-fav-table-tableView"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-FAV" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-COMP">
+            <objects>
+                <viewController id="VC-COMP" customClass="CompareViewController" customModule="PokeDex" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="comp-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <viewLayoutGuide key="safeArea" id="SAFE-COMP"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="STACK-COMP">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Choose two Pokémon" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="comp-heading">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="24"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="comp-buttons">
+                                        <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="btn-first">
+                                                <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><state key="normal" title="Pikachu ▾"/>
+                                                <constraints>
+                                                    <constraint firstItem="btn-first" firstAttribute="height" constant="48" id="dim-btn-first-height"/>
+                                                </constraints>
+                                                <connections>
+                                                    <action selector="chooseFirst:" destination="VC-COMP" eventType="touchUpInside" id="act-btn-first"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="btn-second">
+                                                <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><state key="normal" title="Charizard ▾"/>
+                                                <constraints>
+                                                    <constraint firstItem="btn-second" firstAttribute="height" constant="48" id="dim-btn-second-height"/>
+                                                </constraints>
+                                                <connections>
+                                                    <action selector="chooseSecond:" destination="VC-COMP" eventType="touchUpInside" id="act-btn-second"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="comp-do">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><state key="normal" title="Compare stats"/>
+                                        <constraints>
+                                            <constraint firstItem="comp-do" firstAttribute="height" constant="48" id="dim-comp-do-height"/>
+                                        </constraints>
+                                        <connections>
+                                            <action selector="compareTapped:" destination="VC-COMP" eventType="touchUpInside" id="act-comp-do"/>
+                                        </connections>
+                                    </button>
+                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" style="medium" hidesWhenStopped="YES" translatesAutoresizingMaskIntoConstraints="NO" id="comp-spin" hidden="YES"><rect key="frame" x="0.0" y="0.0" width="320" height="44"/></activityIndicatorView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tap Compare to compare two Pokémon." textAlignment="natural" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="comp-result">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="17"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="comp-spacer"><rect key="frame" x="0.0" y="0.0" width="320" height="44"/></view>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="STACK-COMP" firstAttribute="top" secondItem="SAFE-COMP" secondAttribute="top" id="const-0-STACK-COMP-top" constant="14"/>
+                            <constraint firstItem="STACK-COMP" firstAttribute="bottom" secondItem="SAFE-COMP" secondAttribute="bottom" id="const-1-STACK-COMP-bottom" constant="-8"/>
+                            <constraint firstItem="STACK-COMP" firstAttribute="leading" secondItem="SAFE-COMP" secondAttribute="leading" id="const-2-STACK-COMP-leading" constant="16"/>
+                            <constraint firstItem="STACK-COMP" firstAttribute="trailing" secondItem="SAFE-COMP" secondAttribute="trailing" id="const-3-STACK-COMP-trailing" constant="-16"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Compare Pokémon" id="nav-COMP"/>
+                    <connections>
+                        <outlet property="firstButton" destination="btn-first" id="conn-btn-first-firstButton"/>
+                        <outlet property="secondButton" destination="btn-second" id="conn-btn-second-secondButton"/>
+                        <outlet property="resultLabel" destination="comp-result" id="conn-comp-result-resultLabel"/>
+                        <outlet property="indicator" destination="comp-spin" id="conn-comp-spin-indicator"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-COMP" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-DETAIL">
+            <objects>
+                <viewController id="VC-DETAIL" customClass="DetailViewController" customModule="PokeDex" customModuleProvider="target" sceneMemberID="viewController" storyboardIdentifier="DetailVC">
+                    <view key="view" contentMode="scaleToFill" id="detail-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <viewLayoutGuide key="safeArea" id="SAFE-DETAIL"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-scroll">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="800"/><viewLayoutGuide key="contentLayoutGuide" id="detail-content-guide"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="detail-frame-guide"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-content">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="700"/><subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="detail-vertical">
+                                                <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                                    <imageView opaque="NO" clipsSubviews="YES" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="detail-art">
+                                                        <rect key="frame" x="0.0" y="0.0" width="350" height="270"/><constraints>
+                                                            <constraint firstItem="detail-art" firstAttribute="height" constant="270" id="dim-detail-art-height"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Loading..." textAlignment="natural" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-name">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="30"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="natural" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-types">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="17"/>
+                                                        <color key="textColor" systemColor="systemRedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="natural" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-info">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="16"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="BASE STATS" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="stats-header">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="21"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="natural" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-stats">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="17"/>
+                                                        <color key="textColor" systemColor="labelColor"/>
+                                                    </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-fav">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><state key="normal" title="♡ Add to Favorites"/>
+                                                        <constraints>
+                                                            <constraint firstItem="detail-fav" firstAttribute="height" constant="48" id="dim-detail-fav-height"/>
+                                                        </constraints>
+                                                        <connections>
+                                                            <action selector="favoriteTapped:" destination="VC-DETAIL" eventType="touchUpInside" id="act-detail-fav"/>
+                                                        </connections>
+                                                    </button>
+                                                    <activityIndicatorView opaque="NO" contentMode="scaleToFill" style="large" hidesWhenStopped="YES" translatesAutoresizingMaskIntoConstraints="NO" id="detail-spin" hidden="YES"><rect key="frame" x="0.0" y="0.0" width="320" height="44"/></activityIndicatorView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="natural" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-error">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="15"/>
+                                                        <color key="textColor" systemColor="systemRedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="detail-vertical" firstAttribute="top" secondItem="detail-content" secondAttribute="top" id="const-0-detail-vertical-top" constant="16"/>
+                                            <constraint firstItem="detail-vertical" firstAttribute="bottom" secondItem="detail-content" secondAttribute="bottom" id="const-1-detail-vertical-bottom" constant="-24"/>
+                                            <constraint firstItem="detail-vertical" firstAttribute="leading" secondItem="detail-content" secondAttribute="leading" id="const-2-detail-vertical-leading" constant="20"/>
+                                            <constraint firstItem="detail-vertical" firstAttribute="trailing" secondItem="detail-content" secondAttribute="trailing" id="const-3-detail-vertical-trailing" constant="-20"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="detail-content" firstAttribute="top" secondItem="detail-content-guide" secondAttribute="top" id="const-0-detail-content-top"/>
+                                    <constraint firstItem="detail-content" firstAttribute="bottom" secondItem="detail-content-guide" secondAttribute="bottom" id="const-1-detail-content-bottom"/>
+                                    <constraint firstItem="detail-content" firstAttribute="leading" secondItem="detail-content-guide" secondAttribute="leading" id="const-2-detail-content-leading"/>
+                                    <constraint firstItem="detail-content" firstAttribute="trailing" secondItem="detail-content-guide" secondAttribute="trailing" id="const-3-detail-content-trailing"/>
+                                    <constraint firstItem="detail-content" firstAttribute="width" secondItem="detail-frame-guide" secondAttribute="width" id="const-4-detail-content-width"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="detail-scroll" firstAttribute="top" secondItem="SAFE-DETAIL" secondAttribute="top" id="const-0-detail-scroll-top"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="bottom" secondItem="SAFE-DETAIL" secondAttribute="bottom" id="const-1-detail-scroll-bottom"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="leading" secondItem="SAFE-DETAIL" secondAttribute="leading" id="const-2-detail-scroll-leading"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="trailing" secondItem="SAFE-DETAIL" secondAttribute="trailing" id="const-3-detail-scroll-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Pokémon Profile" id="nav-DETAIL"/>
+                    <connections>
+                        <outlet property="artworkView" destination="detail-art" id="conn-detail-art-artworkView"/>
+                        <outlet property="nameLabel" destination="detail-name" id="conn-detail-name-nameLabel"/>
+                        <outlet property="typeLabel" destination="detail-types" id="conn-detail-types-typeLabel"/>
+                        <outlet property="infoLabel" destination="detail-info" id="conn-detail-info-infoLabel"/>
+                        <outlet property="statsLabel" destination="detail-stats" id="conn-detail-stats-statsLabel"/>
+                        <outlet property="favoriteButton" destination="detail-fav" id="conn-detail-fav-favoriteButton"/>
+                        <outlet property="indicator" destination="detail-spin" id="conn-detail-spin-indicator"/>
+                        <outlet property="errorLabel" destination="detail-error" id="conn-detail-error-errorLabel"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-DETAIL" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+        <scene sceneID="scene-FILTER">
+            <objects>
+                <viewController id="VC-FILTER" customClass="FilterViewController" customModule="PokeDex" customModuleProvider="target" sceneMemberID="viewController" storyboardIdentifier="FilterVC">
+                    <view key="view" contentMode="scaleToFill" id="filter-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <viewLayoutGuide key="safeArea" id="SAFE-FILTER"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="STACK-FILTER">
+                                <rect key="frame" x="0.0" y="0.0" width="360" height="600"/><subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sort by" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="types-title">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="21"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="sort-segment">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><segments>
+                                            <segment title="Number"/>
+                                            <segment title="Name"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Filter by Pokémon type" textAlignment="natural" numberOfLines="1" translatesAutoresizingMaskIntoConstraints="NO" id="types-hint">
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/><fontDescription type="system" pointSize="21"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                    </label>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="singleLine" translatesAutoresizingMaskIntoConstraints="NO" id="type-table" dataMode="prototypes">
+                                        <rect key="frame" x="0.0" y="0.0" width="350" height="400"/><color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <prototypes>
+                                            <tableViewCell contentMode="scaleToFill" selectionStyle="default" reuseIdentifier="TypeCell" id="type-cell">
+                                                <tableViewCellContentView key="contentView" id="type-cv">
+                                                    <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+                                                </tableViewCellContentView>
+                                            </tableViewCell>
+                                        </prototypes>
+                                    </tableView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="STACK-FILTER" firstAttribute="top" secondItem="SAFE-FILTER" secondAttribute="top" id="const-0-STACK-FILTER-top" constant="14"/>
+                            <constraint firstItem="STACK-FILTER" firstAttribute="bottom" secondItem="SAFE-FILTER" secondAttribute="bottom" id="const-1-STACK-FILTER-bottom" constant="-8"/>
+                            <constraint firstItem="STACK-FILTER" firstAttribute="leading" secondItem="SAFE-FILTER" secondAttribute="leading" id="const-2-STACK-FILTER-leading" constant="16"/>
+                            <constraint firstItem="STACK-FILTER" firstAttribute="trailing" secondItem="SAFE-FILTER" secondAttribute="trailing" id="const-3-STACK-FILTER-trailing" constant="-16"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Filter &amp; Sort" id="nav-FILTER"/>
+                    <connections>
+                        <outlet property="sortControl" destination="sort-segment" id="conn-sort-segment-sortControl"/>
+                        <outlet property="tableView" destination="type-table" id="conn-type-table-tableView"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-FILTER" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="square.grid.2x2.fill" catalog="system" width="128" height="128"/>
+        <image name="heart.fill" catalog="system" width="128" height="128"/>
+        <image name="chart.bar.xaxis" catalog="system" width="128" height="128"/>
+    </resources>
+</document>
