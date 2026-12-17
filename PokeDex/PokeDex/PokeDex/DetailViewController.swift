@@ -7,6 +7,7 @@ final class DetailViewController: UIViewController {
     @IBOutlet private weak var typeLabel: UILabel!
     @IBOutlet private weak var infoLabel: UILabel!
     @IBOutlet private weak var favoriteButton: UIButton!
+    @IBOutlet private weak var evolutionsButton: UIButton!
     @IBOutlet private weak var indicator: UIActivityIndicatorView!
     @IBOutlet private weak var errorLabel: UILabel!
     @IBOutlet private weak var valueLabel0: UILabel!
@@ -39,6 +40,9 @@ final class DetailViewController: UIViewController {
         favoriteButton.configuration = .filled()
         favoriteButton.configuration?.baseBackgroundColor = .systemRed
         favoriteButton.layer.cornerRadius = 14
+        evolutionsButton.configuration = .filled()
+        evolutionsButton.configuration?.baseBackgroundColor = .systemIndigo
+        evolutionsButton.isHidden = true
         nameLabel.text = "Loading..."
         load()
     }
@@ -74,8 +78,19 @@ final class DetailViewController: UIViewController {
                 (key == "speed" ? .systemOrange : .systemRed)
         }
         ImageLoader.show(p.artworkURL, in: artworkView)
+        evolutionsButton.isHidden = false
         updateFavorite()
     }
+    // MARK: - Evolutions
+
+    @IBAction private func evolutionsTapped(_ sender: UIButton) {
+        guard let pokemon,
+              let controller = storyboard?.instantiateViewController(
+                withIdentifier: "EvolutionsVC") as? EvolutionsViewController else { return }
+        controller.pokemon = pokemon
+        navigationController?.pushViewController(controller, animated: true)
+    }
+
     // MARK: - Share / Compare
 
     @objc private func comparePokemon() {

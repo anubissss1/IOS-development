@@ -55,6 +55,22 @@ final class PokemonService {
             completion(result)
         }
     }
+    // MARK: - Evolution API
+
+    func species(for pokemon: PokemonDetail,
+                 completion: @escaping (Result<PokemonSpeciesInfo, Error>) -> Void) {
+        guard let url = pokemon.species?.url ?? URL(string: "https://pokeapi.co/api/v2/pokemon-species/\(pokemon.id)/") else {
+            completion(.failure(NetworkError.badURL))
+            return
+        }
+        request(url, completion: completion)
+    }
+
+    func evolutionChain(at url: URL,
+                        completion: @escaping (Result<PokemonEvolutionResponse, Error>) -> Void) {
+        request(url, completion: completion)
+    }
+
     func names(ofType type: String, completion: @escaping (Result<Set<String>,Error>) -> Void) {
         guard let escaped = type.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
               let url = URL(string: "https://pokeapi.co/api/v2/type/\(escaped)") else { completion(.failure(NetworkError.badURL)); return }

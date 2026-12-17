@@ -104,7 +104,9 @@ final class HomeViewController: UIViewController {
             self.setLoading(false)
             switch result {
             case .success(let list):
-                self.navigationItem.rightBarButtonItem = nil
+                self.navigationItem.rightBarButtonItem = UIBarButtonItem(
+                    title: "Surprise", style: .plain, target: self,
+                    action: #selector(self.surprisePokemon))
                 self.allPokemon = list
                 self.applyFilter()
             case .failure(let error):
@@ -155,6 +157,12 @@ final class HomeViewController: UIViewController {
         vc.selection = filter
         vc.delegate = self
         present(UINavigationController(rootViewController: vc), animated: true)
+    }
+
+    @objc private func surprisePokemon() {
+        guard let randomPokemon = allPokemon.randomElement() else { return }
+        searchBar.resignFirstResponder()
+        openDetail(randomPokemon.name)
     }
 
     private func openDetail(_ name: String) {

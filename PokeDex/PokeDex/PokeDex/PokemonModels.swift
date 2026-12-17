@@ -28,9 +28,10 @@ struct PokemonDetail: Decodable {
     let abilities: [PokemonAbility]
     let types: [PokemonTypeSlot]
     let stats: [PokemonStat]
+    let species: NamedResource?
     let sprites: PokemonSprites
     enum CodingKeys: String, CodingKey {
-        case id, name, height, weight, abilities, types, stats, sprites
+        case id, name, height, weight, abilities, types, stats, species, sprites
         case baseExperience = "base_experience"
     }
     var title: String { name.replacingOccurrences(of: "-", with: " ").capitalized }

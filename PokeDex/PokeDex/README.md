@@ -16,10 +16,13 @@ A multi-screen iOS Pokédex that searches live Pokémon, displays official artwo
 3. **Filter & Sort:** modal list of 18 Pokémon types plus All, number/name sorting. Changes returned to Home with a custom `PokemonFilterDelegate`.
 4. **Favorites:** persistent via UserDefaults; open detail and swipe to delete.
 5. **Compare:** choose Pokémon from common choices/favorites or enter any name/number; load both via API, display BOTH official artworks, swap the comparison order, and compare all six stats and totals.
+6. **Evolutions:** open an evolution family from any Pokémon profile, read an English Pokédex description, see branching evolutions and evolution requirements, and tap an evolution to navigate to its profile.
+7. **Surprise:** open a randomly selected Pokémon from the API-loaded Home catalog.
 
 ## Networking
 - `PokemonService.swift` isolates `URLSession` and `JSONDecoder` using a generic method and a closure.
-- `PokemonModels.swift` defines `Decodable` structs with CodingKeys for snake_case JSON.
+- `PokemonModels.swift` and `PokemonEvolutionModels.swift` define `Decodable` structs with CodingKeys for snake_case JSON.
+- Evolution data uses **two linked PokéAPI requests**: `pokemon-species` → `evolution-chain`.
 - `ImageLoader.swift` uses Kingfisher to download/cache Pokémon artwork and cancel image tasks when a table cell is reused.
 - The image URL comes from PokéAPI's sprites.other.official-artwork.front_default, with an official-artwork repository fallback.
 - UI updates are dispatched onto the main queue by the API service.
@@ -42,12 +45,13 @@ The Xcode project references Kingfisher >= 8.17.1 < 9.0. **On your Mac:** Open t
 - `PokemonService`: network boundary and reusable generic JSON request closure.
 - `FavoritesStore`: encapsulates persistence and change notifications.
 - `ImageLoader`: third-party image loading/caching.
-- `HomeViewController`, `DetailViewController`, `FilterViewController`, `FavoritesViewController`, `CompareViewController`: screens with UIKit delegate/target-action responsibilities.
+- `HomeViewController`, `DetailViewController`, `FilterViewController`, `FavoritesViewController`, `CompareViewController`, `EvolutionsViewController`: screens with UIKit delegate/target-action responsibilities.
+- `EvolutionCell`: custom reusable table cell for a stage of an evolution family.
 - `PokemonCell`: reusable custom UITableViewCell.
 - `Main.storyboard`: all Auto Layout constraints, navigation and views. No programmatic NSLayoutConstraint creation.
 
 ## Screenshots required for final submission
-Add actual screenshots taken from the simulator under `screenshots/`: Home (loaded), Detail (two Pokémon), Filter & Sort, Favorites, Compare, loading, and network error/Retry. Do not use mockups as evidence of a running application.
+Add actual screenshots taken from the simulator under `screenshots/`: Home (loaded), Detail (two Pokémon), Filter & Sort, Favorites, Compare, Evolutions (linear and branching), loading, and network error/Retry. Do not use mockups as evidence of a running application.
 
 ## GitHub submission
 Upload the **project files and source code**, not the ZIP archive. Include `.gitignore`, generated `Package.resolved`, and this README. Use real commits as development/testing milestones; don't backdate commits.
@@ -98,3 +102,16 @@ Upload the **project files and source code**, not the ZIP archive. Include `.git
 8. Check on the smallest and largest iPhone simulator, including Dynamic Type and long names.
 
 **Important:** The ZIP does not change your real GitHub repository by itself. Test in Xcode, then commit the verified changed files to the existing repository. Do not invent commit dates or claim tests passed before running them.
+
+## Milestone 6 — Evolution Families & Surprise (December 17, 2026)
+
+- Detail has a Storyboard-authored **Explore Evolutions** button.
+- Added `EvolutionsViewController` and `EvolutionCell`, both wired in `Main.storyboard`.
+- Added `PokemonEvolutionModels.swift` to decode the species description and recursive evolution chain, including branching families such as Eevee.
+- Evolution rows show Pokémon names, official-artwork images, Pokédex numbers, and evolution conditions (level, item, trade, friendship and other available triggers).
+- Tapping a row opens that Pokémon's profile using the existing Detail screen.
+- Home has a **Surprise** navigation button for a random Pokémon from the live catalog.
+- All new screen layout constraints are stored in Storyboard; no runtime NSLayoutConstraint creation.
+- On your Mac, verify the project with Xcode 27.0 and run the tests in `MILESTONE6_TEST_CHECKLIST.md` before pushing.
+
+Official PokéAPI reference: https://pokeapi.co/docs/v2#evolution-chains

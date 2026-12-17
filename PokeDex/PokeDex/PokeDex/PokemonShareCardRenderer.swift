@@ -5,7 +5,6 @@ import UIKit
 @MainActor
 enum PokemonShareCardRenderer {
     private static let size = CGSize(width: 1080, height: 1350)
-    private static let ink = UIColor(red: 0.12, green: 0.16, blue: 0.25, alpha: 1)
     private static let red = UIColor(red: 0.94, green: 0.26, blue: 0.33, alpha: 1)
     private static let blue = UIColor(red: 0.25, green: 0.50, blue: 0.92, alpha: 1)
     private static let background = UIColor(red: 0.965, green: 0.972, blue: 0.99, alpha: 1)
@@ -63,7 +62,7 @@ enum PokemonShareCardRenderer {
             }
             let totalA = a.values.reduce(0,+), totalB = b.values.reduce(0,+)
             let winner = totalA == totalB ? "It's a tie!" : "Stronger overall: \(totalA > totalB ? first.title : second.title)"
-            rounded(CGRect(x: 90, y: 1158, width: 900, height: 94), fill: ink, radius: 25)
+            rounded(CGRect(x: 90, y: 1158, width: 900, height: 94), fill: UIColor(red: 0.12, green: 0.16, blue: 0.25, alpha: 1), radius: 25)
             write("\(totalA)  :  \(totalB)     \(winner)", in: CGRect(x: 118, y: 1181, width: 850, height: 52), size: 30, color: .white, bold: true)
             footer()
         }
@@ -76,21 +75,22 @@ enum PokemonShareCardRenderer {
         background.setFill()
         ctx.fill(CGRect(origin: .zero, size: size))
         rounded(CGRect(x: 46, y: 45, width: 988, height: 1260), fill: .white, radius: 44)
-        rounded(CGRect(x: 70, y: 70, width: 940, height: 62), fill: ink, radius: 22)
+        rounded(CGRect(x: 70, y: 70, width: 940, height: 62), fill: UIColor(red: 0.12, green: 0.16, blue: 0.25, alpha: 1), radius: 22)
         write(heading, in: CGRect(x: 103, y: 84, width: 880, height: 42), size: 28, color: .white, bold: true)
     }
     private static func rounded(_ rect: CGRect, fill: UIColor, radius: CGFloat) {
         fill.setFill()
         UIBezierPath(roundedRect: rect, cornerRadius: radius).fill()
     }
+    @MainActor
     private static func write(_ string: String, in rect: CGRect, size: CGFloat,
-                              color: UIColor = ink, bold: Bool = false, center: Bool = false) {
+                              color: UIColor? = nil, bold: Bool = false, center: Bool = false) {
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = center ? .center : .left
         paragraph.lineBreakMode = .byTruncatingTail
         (string as NSString).draw(in: rect, withAttributes: [
             .font: UIFont.systemFont(ofSize: size, weight: bold ? .bold : .regular),
-            .foregroundColor: color, .paragraphStyle: paragraph
+            .foregroundColor: color ?? UIColor(red: 0.12, green: 0.16, blue: 0.25, alpha: 1), .paragraphStyle: paragraph
         ])
     }
     private static func drawArtwork(_ image: UIImage?, inside rect: CGRect) {

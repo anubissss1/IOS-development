@@ -23,6 +23,9 @@
  0000000000000000000001BA /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 0000000000000000000001BB /* Kingfisher */; };
  0000000000000000000001D3 /* PokemonShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000193 /* PokemonShareCardRenderer.swift */; };
  0000000000000000000001D4 /* SearchHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000194 /* SearchHistoryStore.swift */; };
+ 0000000000000000000001F0 /* PokemonEvolutionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000001F3 /* PokemonEvolutionModels.swift */; };
+ 0000000000000000000001F1 /* EvolutionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000001F4 /* EvolutionsViewController.swift */; };
+ 0000000000000000000001F2 /* EvolutionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000001F5 /* EvolutionCell.swift */; };
 /* End PBXBuildFile section */
 /* Begin PBXFileReference section */
  000000000000000000000064 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -43,6 +46,9 @@
  000000000000000000000192 /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
  000000000000000000000193 /* PokemonShareCardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonShareCardRenderer.swift; sourceTree = "<group>"; };
  000000000000000000000194 /* SearchHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchHistoryStore.swift; sourceTree = "<group>"; };
+ 0000000000000000000001F3 /* PokemonEvolutionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PokemonEvolutionModels.swift; sourceTree = "<group>"; };
+ 0000000000000000000001F4 /* EvolutionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvolutionsViewController.swift; sourceTree = "<group>"; };
+ 0000000000000000000001F5 /* EvolutionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvolutionCell.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 /* Begin PBXFrameworksBuildPhase section */
  000000000000000000000136 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (0000000000000000000001BA /* Kingfisher in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
@@ -64,6 +70,9 @@
  000000000000000000000192 /* ImageLoader.swift */,
  000000000000000000000194 /* SearchHistoryStore.swift */,
  000000000000000000000193 /* PokemonShareCardRenderer.swift */,
+ 0000000000000000000001F3 /* PokemonEvolutionModels.swift */,
+ 0000000000000000000001F4 /* EvolutionsViewController.swift */,
+ 0000000000000000000001F5 /* EvolutionCell.swift */,
  000000000000000000000082 /* Main.storyboard */,
  000000000000000000000083 /* LaunchScreen.storyboard */,
  000000000000000000000084 /* Assets.xcassets */,
@@ -99,6 +108,9 @@
  0000000000000000000001D2 /* ImageLoader.swift in Sources */,
  0000000000000000000001D4 /* SearchHistoryStore.swift in Sources */,
  0000000000000000000001D3 /* PokemonShareCardRenderer.swift in Sources */,
+ 0000000000000000000001F2 /* EvolutionCell.swift in Sources */,
+ 0000000000000000000001F1 /* EvolutionsViewController.swift in Sources */,
+ 0000000000000000000001F0 /* PokemonEvolutionModels.swift in Sources */,
  ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 /* Begin XCRemoteSwiftPackageReference section */
@@ -110,8 +122,8 @@
 /* Begin XCBuildConfiguration section */
  000000000000000000000172 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
  000000000000000000000173 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; CLANG_ENABLE_MODULES = YES; CODE_SIGN_STYLE = Automatic; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
- 000000000000000000000174 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PokeDex/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = PokeDex; INFOPLIST_KEY_LSRequiresIPhoneOS = YES; INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen; INFOPLIST_KEY_UIMainStoryboardFile = Main; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = 16.0; MARKETING_VERSION = 1.1; PRODUCT_BUNDLE_IDENTIFIER = com.student.pokedex; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Debug; };
- 000000000000000000000175 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PokeDex/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = PokeDex; INFOPLIST_KEY_LSRequiresIPhoneOS = YES; INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen; INFOPLIST_KEY_UIMainStoryboardFile = Main; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = 16.0; MARKETING_VERSION = 1.1; PRODUCT_BUNDLE_IDENTIFIER = com.student.pokedex; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Release; };
+ 000000000000000000000174 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PokeDex/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = PokeDex; INFOPLIST_KEY_LSRequiresIPhoneOS = YES; INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen; INFOPLIST_KEY_UIMainStoryboardFile = Main; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = 16.0; MARKETING_VERSION = 1.2; PRODUCT_BUNDLE_IDENTIFIER = com.student.pokedex; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Debug; };
+ 000000000000000000000175 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = PokeDex/Info.plist; INFOPLIST_KEY_CFBundleDisplayName = PokeDex; INFOPLIST_KEY_LSRequiresIPhoneOS = YES; INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen; INFOPLIST_KEY_UIMainStoryboardFile = Main; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; IPHONEOS_DEPLOYMENT_TARGET = 16.0; MARKETING_VERSION = 1.2; PRODUCT_BUNDLE_IDENTIFIER = com.student.pokedex; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Release; };
 /* End XCBuildConfiguration section */
 /* Begin XCConfigurationList section */
  000000000000000000000154 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000174, 000000000000000000000175,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
